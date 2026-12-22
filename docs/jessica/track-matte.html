@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efeito guardado: track matte + pull back (Estúdio Jéssica Lima)</title>
+<!--
+  Efeito guardado da antiga "Opção E" da home do site da Jéssica, para reaproveitar
+  em outro ponto do site. Fora do deploy (a pasta docs/ não é publicada).
+  Ver local: http://localhost:8080/docs/jessica/track-matte.html
+
+  Como funciona:
+  - A seção é mais alta que a tela (--pin) e o palco fica preso (sticky).
+  - Um SVG cobre o palco: a foto (<image>) usa uma <mask> cujo conteúdo é a
+    palavra em branco sobre preto, então a foto só aparece dentro das letras
+    (track matte).
+  - Com o scroll a palavra cresce (scale exponencial a partir do centro) e um
+    retângulo branco na máscara ganha opacidade, até a foto tomar a tela;
+    a foto em si diminui de 1.18 para 1 (pull back). No fim entra a legenda.
+  - Para levar ao site: copiar o bloco CSS "track matte", o <section> e a
+    função initMatte; o header fixo mede 84px (72px no celular), por isso o
+    SVG começa abaixo dele.
+-->
+<style>
+@font-face { font-family: "Cormorant Infant"; src: url("../../jessica/fonts/CormorantInfant-Italic-VariableFont_wght.woff2") format("woff2"); font-weight: 300 700; font-style: italic; }
+@font-face { font-family: "Cormorant Infant"; src: url("../../jessica/fonts/CormorantInfant-VariableFont_wght.woff2") format("woff2"); font-weight: 300 700; font-style: normal; }
+:root { --ink: #080D24; --clay: #A78B73; --paper: #F9F6EF; --serif: "Cormorant Infant", Georgia, serif; --gutter: clamp(1.4rem, 5vw, 4rem); }
+body { margin: 0; background: var(--paper); font-family: system-ui, sans-serif; color: #232323; }
+.spacer { height: 80vh; display: grid; place-items: center; text-align: center; padding: 0 1rem; }
+
+/* ---- track matte ---- */
+.matte-section { --pin: 260vh; --hdr: 84px; position: relative; height: var(--pin); }
+.matte-stage { position: sticky; top: 0; height: 100vh; min-height: 560px; overflow: hidden; background: var(--paper); }
+.matte { position: absolute; left: 0; right: 0; top: var(--hdr); width: 100%; height: calc(100% - var(--hdr)); }
+.matte-text { font-family: var(--serif); font-weight: 600; font-style: italic; font-size: clamp(6rem, 30vw, 32rem); letter-spacing: -.02em; }
+.matte-caption {
+    position: absolute; left: var(--gutter); top: 24%; z-index: 4; max-width: 9ch; margin: 0;
+    font-family: var(--serif); font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1.02;
+    color: var(--ink); opacity: 0;
+}
+.matte-caption em { color: var(--clay); }
+@media (max-width: 860px) {
+    .matte-section { --hdr: 72px; }
+    .matte-stage { height: 100svh; }
+    .matte-caption { top: 13%; }
+    .matte-text { font-size: 24vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .matte-section { height: auto; }
+    .matte-stage { position: relative; }
+}
+</style>
+</head>
+<body>
+
+<div class="spacer"><p>Role para ver o efeito ↓</p></div>
+
+<section class="matte-section" aria-label="Sentir">
+    <div class="matte-stage">
+        <svg class="matte" aria-hidden="true">
+            <defs>
+                <mask id="matte-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+                    <rect x="0" y="0" width="100%" height="100%" fill="#000"/>
+                    <g class="matte-g"><text class="matte-text" x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="#fff">Sentir</text></g>
+                    <rect class="matte-fill" x="0" y="0" width="100%" height="100%" fill="#fff" fill-opacity="0"/>
+                </mask>
+            </defs>
+            <image class="matte-img" href="../../jessica/img/workspace-1170.webp" x="0" y="0" width="100%" height="100%" preserveAspectRatio="xMidYMin slice" mask="url(#matte-mask)"/>
+        </svg>
+        <p class="matte-caption">Sensibilidade que vira <em>estratégia</em>.</p>
+    </div>
+</section>
+
+<div class="spacer"><p>Fim do efeito.</p></div>
+
+<script>
+(function initMatte() {
+    var el = document.querySelector('.matte-section');
+    var stage = el.querySelector('.matte-stage');
+    var g = el.querySelector('.matte-g');
+    var fill = el.querySelector('.matte-fill');
+    var img = el.querySelector('.matte-img');
+    var caption = el.querySelector('.matte-caption');
+    var svg = el.querySelector('.matte');
+    img.style.transformBox = 'fill-box';
+    img.style.transformOrigin = 'center';
+
+    function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function seg(p, a, b) { return clamp((p - a) / (b - a)); }
+
+    function draw(p) {
+        var t = seg(p, .42, .88);
+        var s = Math.pow(45, t * t);                   // crescimento exponencial
+        var cx = svg.clientWidth / 2, cy = svg.clientHeight / 2;
+        g.setAttribute('transform', 'translate(' + cx + ' ' + cy + ') scale(' + s + ') translate(' + (-cx) + ' ' + (-cy) + ')');
+        fill.setAttribute('fill-opacity', String(seg(p, .66, .88)));
+        img.style.transform = 'scale(' + (1.18 - .18 * p) + ')';
+        caption.style.opacity = seg(p, .86, .96);
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(1); return; }
+
+    var cur = 0, target = 0, running = false;
+    function tick() {
+        cur += (target - cur) * 0.14;
+        if (Math.abs(target - cur) < 0.0004) { cur = target; running = false; } else requestAnimationFrame(tick);
+        draw(cur);
+    }
+    function onScroll() {
+        var r = el.getBoundingClientRect();
+        target = clamp((window.innerHeight - r.top) / r.height);
+        if (!running) { running = true; requestAnimationFrame(tick); }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    draw(0); onScroll();
+})();
+</script>
+</body>
+</html>

@@ -25,9 +25,9 @@
             <img src="img/wordmark-ink.png" width="1160" height="90" alt="Estúdio Jéssica Lima">
         </a>
         <nav class="nav" id="nav" aria-label="Principal">
+            <a href="sobre.html">Sobre</a>
             <a href="servicos.html">Serviços</a>
             <a href="portfolio.html">Portfólio</a>
-            <a href="sobre.html">Sobre</a>
             <a class="nav-cta" href="#contato">Orçamento</a>
         </nav>
         <button class="menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
@@ -78,7 +78,7 @@
             <h2 class="index reveal" id="cases-title">Cases</h2>
             <ol class="cases-list reveal">
             <li>
-                <a class="case" href="portfolio.html#passos" aria-label="Passos Arquitetura: ver no portfólio">
+                <a class="case" href="galeria.html?p=passos" aria-label="Passos Arquitetura: ver a galeria do projeto">
                     <span class="case-left">
                         <span class="case-thumbs" aria-hidden="true">
                         <img src="img/cases/passos-1.webp" width="100" height="65" alt="" loading="lazy">
@@ -90,7 +90,7 @@
                 </a>
             </li>
             <li>
-                <a class="case" href="portfolio.html#lola" aria-label="Lola Fernandes: ver no portfólio">
+                <a class="case" href="galeria.html?p=lola" aria-label="Lola Fernandes: ver a galeria do projeto">
                     <span class="case-left">
                         <span class="case-thumbs" aria-hidden="true">
                         <img src="img/cases/lola-1.webp" width="100" height="65" alt="" loading="lazy">
@@ -102,7 +102,7 @@
                 </a>
             </li>
             <li>
-                <a class="case" href="portfolio.html#henrique" aria-label="Henrique Sena Fotografia: ver no portfólio">
+                <a class="case" href="galeria.html?p=henrique" aria-label="Henrique Sena Fotografia: ver a galeria do projeto">
                     <span class="case-left">
                         <span class="case-thumbs" aria-hidden="true">
                         <img src="img/cases/henrique-1.webp" width="100" height="65" alt="" loading="lazy">
@@ -115,6 +115,50 @@
             </li>
             </ol>
         </div>
+    </section>
+
+    <!-- IMPACTO (3 versões em teste): camadas foto inteira > palavras > mesma foto
+         sem fundo, para as palavras cruzarem atrás da Jéssica. Movimento em main.js. -->
+    <!-- Teste 1: posição controlada pelo scroll, foto sobe devagar -->
+    <section class="impact impact-scroll" aria-label="Sentir e pensar">
+        <div class="impact-stage">
+            <img class="impact-bg" src="img/processo-800.webp" srcset="img/processo-800.webp 800w, img/processo-1390.webp 1390w" sizes="100vw" width="1390" height="1080" alt="Jéssica sentada no chão do estúdio, escrevendo em um caderno perto da janela" loading="lazy">
+            <div class="impact-words" aria-hidden="true">
+                <span class="impact-word impact-word-l"><em>Sentir</em></span>
+                <span class="impact-word impact-word-r">Pensar</span>
+            </div>
+            <img class="impact-cut" src="img/processo-cut-800.webp" srcset="img/processo-cut-800.webp 800w, img/processo-cut-1390.webp 1390w" sizes="100vw" width="1390" height="1080" alt="" aria-hidden="true" loading="lazy">
+            <p class="impact-tag" aria-hidden="true">Teste 1 · scroll</p>
+        </div>
+        <p class="sr-only">Sentir e pensar: sensibilidade e estratégia em cada marca.</p>
+    </section>
+
+    <!-- Teste 2: vídeo em 2 partes -->
+    <section class="impact impact-two" aria-label="Sentir e pensar">
+        <div class="impact-stage">
+            <img class="impact-bg" src="img/processo-800.webp" srcset="img/processo-800.webp 800w, img/processo-1390.webp 1390w" sizes="100vw" width="1390" height="1080" alt="Jéssica sentada no chão do estúdio, escrevendo em um caderno perto da janela" loading="lazy">
+            <div class="impact-words" aria-hidden="true">
+                <span class="impact-word impact-word-l"><em>Sentir</em></span>
+                <span class="impact-word impact-word-r">Pensar</span>
+            </div>
+            <img class="impact-cut" src="img/processo-cut-800.webp" srcset="img/processo-cut-800.webp 800w, img/processo-cut-1390.webp 1390w" sizes="100vw" width="1390" height="1080" alt="" aria-hidden="true" loading="lazy">
+            <p class="impact-tag" aria-hidden="true">Teste 2 · vídeo em 2 partes</p>
+        </div>
+        <p class="sr-only">Sentir e pensar: sensibilidade e estratégia em cada marca.</p>
+    </section>
+
+    <!-- Teste 3: vídeo em 3 partes -->
+    <section class="impact impact-three" aria-label="Sentir e pensar">
+        <div class="impact-stage">
+            <img class="impact-bg" src="img/processo-800.webp" srcset="img/processo-800.webp 800w, img/processo-1390.webp 1390w" sizes="100vw" width="1390" height="1080" alt="Jéssica sentada no chão do estúdio, escrevendo em um caderno perto da janela" loading="lazy">
+            <div class="impact-words" aria-hidden="true">
+                <span class="impact-word impact-word-l"><em>Sentir</em></span>
+                <span class="impact-word impact-word-r">Pensar</span>
+            </div>
+            <img class="impact-cut" src="img/processo-cut-800.webp" srcset="img/processo-cut-800.webp 800w, img/processo-cut-1390.webp 1390w" sizes="100vw" width="1390" height="1080" alt="" aria-hidden="true" loading="lazy">
+            <p class="impact-tag" aria-hidden="true">Teste 3 · vídeo em 3 partes</p>
+        </div>
+        <p class="sr-only">Sentir e pensar: sensibilidade e estratégia em cada marca.</p>
     </section>
 
     <!-- MANIFESTO -->
@@ -145,55 +189,12 @@
         </div>
     </section>
 
-    <!-- IMPACTO: três opções para escolher (manter uma e apagar as outras).
-         Camadas: foto inteira (fundo) > palavras > mesma foto recortada (sem fundo).
-         As palavras se cruzam atrás da Jéssica conforme o scroll (main.js). -->
-
-    <!-- Opção A: foto no chão do estúdio, palavras em duas linhas -->
-    <section class="impact impact-a" aria-label="Sentir e pensar">
-        <span class="impact-tag" aria-hidden="true">Opção A</span>
-        <img class="impact-bg" src="img/processo-800.webp" srcset="img/processo-800.webp 800w, img/processo-1390.webp 1390w" sizes="100vw" width="1390" height="1080" alt="Jéssica sentada no chão do estúdio, escrevendo em um caderno perto da janela" loading="lazy">
-        <div class="impact-words" aria-hidden="true">
-            <span class="impact-word impact-word-l"><em>Sentir</em></span>
-            <span class="impact-word impact-word-r">Pensar</span>
-        </div>
-        <img class="impact-cut" src="img/processo-cut-800.webp" srcset="img/processo-cut-800.webp 800w, img/processo-cut-1390.webp 1390w" sizes="100vw" width="1390" height="1080" alt="" aria-hidden="true" loading="lazy">
-        <p class="sr-only">Sentir e pensar: sensibilidade e estratégia em cada marca.</p>
-    </section>
-
-    <!-- Opção B: retrato P&B, palavras cruzando na altura do rosto -->
-    <section class="impact impact-b" aria-label="Sentir e pensar">
-        <span class="impact-tag" aria-hidden="true">Opção B</span>
-        <img class="impact-bg" src="img/retrato-1000.webp" srcset="img/retrato-1000.webp 1000w, img/retrato-1800.webp 1800w" sizes="100vw" width="1800" height="1013" alt="Retrato em preto e branco de Jéssica Lima, sentada à mesa com as mãos apoiadas sob o queixo" loading="lazy">
-        <div class="impact-words" aria-hidden="true">
-            <span class="impact-word impact-word-l"><em>Sentir</em></span>
-            <span class="impact-word impact-word-r">Pensar</span>
-        </div>
-        <img class="impact-cut" src="img/retrato-cut-1000.webp" srcset="img/retrato-cut-1000.webp 1000w, img/retrato-cut-1800.webp 1800w" sizes="100vw" width="1800" height="1013" alt="" aria-hidden="true" loading="lazy">
-        <p class="sr-only">Sentir e pensar: sensibilidade e estratégia em cada marca.</p>
-    </section>
-
-    <!-- Opção C: mesma linha, as palavras atravessam uma à outra atrás dela; foto aproxima no scroll -->
-    <section class="impact impact-c" aria-label="Sentir e pensar">
-        <span class="impact-tag" aria-hidden="true">Opção C</span>
-        <img class="impact-bg" src="img/processo-800.webp" srcset="img/processo-800.webp 800w, img/processo-1390.webp 1390w" sizes="100vw" width="1390" height="1080" alt="Jéssica sentada no chão do estúdio, escrevendo em um caderno perto da janela" loading="lazy">
-        <div class="impact-words" aria-hidden="true">
-            <span class="impact-word impact-word-l"><em>Sentir</em></span>
-            <span class="impact-word impact-word-r">Pensar</span>
-        </div>
-        <img class="impact-cut" src="img/processo-cut-800.webp" srcset="img/processo-cut-800.webp 800w, img/processo-cut-1390.webp 1390w" sizes="100vw" width="1390" height="1080" alt="" aria-hidden="true" loading="lazy">
-        <p class="sr-only">Sentir e pensar: sensibilidade e estratégia em cada marca.</p>
-    </section>
-
     <!-- MÉTODO (COPY PROVISÓRIA: etapas a validar com a Jéssica) -->
     <section class="section" id="metodo">
         <div class="wrap method">
             <div class="method-aside">
                 <p class="index reveal">Método</p>
                 <h2 class="section-title reveal">Do sentir<br>ao <em>existir</em>.</h2>
-                <figure class="method-photo reveal">
-                    <img src="img/workspace-700.webp" srcset="img/workspace-700.webp 700w, img/workspace-1170.webp 1170w" sizes="(max-width: 860px) 90vw, 38vw" width="1170" height="1080" alt="Jéssica Lima à mesa de trabalho, escolhendo cores em um leque de amostras" loading="lazy">
-                </figure>
             </div>
 
             <ol class="steps">
@@ -226,6 +227,45 @@
                     </div>
                 </li>
             </ol>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS (MOCKS FICTÍCIOS: nomes e textos inventados, trocar pelos reais antes de publicar) -->
+    <section class="section quotes" id="depoimentos" aria-roledescription="carrossel" aria-label="Depoimentos de clientes">
+        <div class="wrap quotes-head">
+            <div>
+                <p class="index reveal">Depoimentos</p>
+                <h2 class="section-title reveal">Quem já <em>sente</em><br>a própria marca.</h2>
+            </div>
+            <div class="quotes-nav reveal">
+                <button type="button" class="quotes-prev" aria-label="Depoimento anterior">←</button>
+                <span class="quotes-count" aria-live="polite">01 / 05</span>
+                <button type="button" class="quotes-next" aria-label="Próximo depoimento">→</button>
+            </div>
+        </div>
+        <div class="quotes-viewport">
+            <div class="quotes-track">
+                <figure class="quote is-current" data-i="0">
+                    <blockquote class="quote-text">Saí da primeira reunião com a sensação de que alguém finalmente tinha entendido o que eu queria dizer. A marca nova traduziu dez anos de trabalho em poucos elementos.</blockquote>
+                    <figcaption class="quote-by"><strong>Marina Alves</strong><span>Confeitaria Doce Ofício</span></figcaption>
+                </figure>
+                <figure class="quote" data-i="1">
+                    <blockquote class="quote-text">O processo foi tão claro que eu sabia exatamente em que etapa estávamos. Nada de surpresas, só decisões bem explicadas e um resultado que me emociona até hoje.</blockquote>
+                    <figcaption class="quote-by"><strong>Rafael Coutinho</strong><span>Coutinho Advocacia</span></figcaption>
+                </figure>
+                <figure class="quote" data-i="2">
+                    <blockquote class="quote-text">Minhas clientes passaram a reconhecer a marca de longe. A identidade trouxe uma coerência que eu nunca tinha conseguido sozinha no Instagram.</blockquote>
+                    <figcaption class="quote-by"><strong>Beatriz Lemos</strong><span>Studio Bea Lemos, estética</span></figcaption>
+                </figure>
+                <figure class="quote" data-i="3">
+                    <blockquote class="quote-text">Eu tinha pressa, e a Jéssica me mostrou por que valia a pena ir com calma. Ainda bem: a marca cresceu junto com o negócio sem precisar de remendo.</blockquote>
+                    <figcaption class="quote-by"><strong>André Vasconcelos</strong><span>Café Terra Alta</span></figcaption>
+                </figure>
+                <figure class="quote" data-i="4">
+                    <blockquote class="quote-text">Recebi um manual tão bem organizado que a gráfica, o arquiteto e a social media trabalham na mesma direção sem eu precisar explicar nada.</blockquote>
+                    <figcaption class="quote-by"><strong>Juliana Prado</strong><span>Prado Interiores</span></figcaption>
+                </figure>
+            </div>
         </div>
     </section>
 

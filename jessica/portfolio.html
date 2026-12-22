@@ -25,9 +25,9 @@
             <img src="img/wordmark-ink.png" width="1160" height="90" alt="Estúdio Jéssica Lima">
         </a>
         <nav class="nav" id="nav" aria-label="Principal">
+            <a href="sobre.html">Sobre</a>
             <a href="servicos.html">Serviços</a>
             <a href="portfolio.html" aria-current="page">Portfólio</a>
-            <a href="sobre.html">Sobre</a>
             <a class="nav-cta" href="index.html#contato">Orçamento</a>
         </nav>
         <button class="menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
@@ -38,7 +38,7 @@
 
 <main id="conteudo">
 
-    <!-- PORTFÓLIO (projetos reais; descrições: COPY PROVISÓRIA) -->
+    <!-- PORTFÓLIO (projetos reais; descrições e fotos de hover: PROVISÓRIAS, ver projetos/projetos.json) -->
     <section class="section section-soft" id="portfolio">
         <div class="wrap">
             <header class="section-head section-head-row">
@@ -49,38 +49,15 @@
                 <a class="link-line reveal" href="https://www.instagram.com/jessicalima.design/" target="_blank" rel="noopener">Ver mais no Instagram</a>
             </header>
 
-            <div class="works">
-                <figure class="work reveal" id="passos">
-                    <div class="work-img">
-                        <img src="img/passos-540.webp" srcset="img/passos-540.webp 540w, img/passos-1080.webp 1080w" sizes="(max-width: 700px) 90vw, 30vw" width="1080" height="1344" alt="Símbolo da Passos Arquitetura em metal dourado, aplicado em parede de textura terrosa ao lado de uma poltrona" loading="lazy">
-                    </div>
-                    <figcaption>
-                        <span class="work-tag">Identidade visual · Arquitetura</span>
-                        <h3>Passos Arquitetura</h3>
-                        <p>Uma marca tão atemporal quanto os espaços que o estúdio projeta.</p>
-                    </figcaption>
-                </figure>
-                <figure class="work reveal" id="lola">
-                    <div class="work-img">
-                        <img src="img/lola-540.webp" srcset="img/lola-540.webp 540w, img/lola-1080.webp 1080w" sizes="(max-width: 700px) 90vw, 30vw" width="1080" height="1344" alt="Cartão de agradecimento da Lola Fernandes sobre envelope verde e pedra travertino" loading="lazy">
-                    </div>
-                    <figcaption>
-                        <span class="work-tag">Identidade visual · Velas e aromas</span>
-                        <h3>Lola Fernandes</h3>
-                        <p>Afeto em forma de fragrância, do cartão de agradecimento à embalagem.</p>
-                    </figcaption>
-                </figure>
-                <figure class="work reveal" id="henrique">
-                    <div class="work-img">
-                        <img src="img/henrique-540.webp" srcset="img/henrique-540.webp 540w, img/henrique-1080.webp 900w" sizes="(max-width: 700px) 90vw, 30vw" width="900" height="1600" alt="Tablet com a marca Henrique Sena Fotografia sobre poltrona, ao lado de um chapéu de palha" loading="lazy">
-                    </div>
-                    <figcaption>
-                        <span class="work-tag">Identidade visual · Fotografia</span>
-                        <h3>Henrique Sena</h3>
-                        <p>Um monograma discreto, que assina sem interromper a imagem.</p>
-                    </figcaption>
-                </figure>
-            </div>
+            <!-- Cards gerados a partir de projetos/projetos.json (portfolio.js) -->
+            <div class="works" id="works" aria-live="polite"></div>
+            <noscript>
+                <ul class="works-fallback">
+                    <li><a href="galeria.html?p=passos">Passos Arquitetura</a></li>
+                    <li><a href="galeria.html?p=lola">Lola Fernandes</a></li>
+                    <li><a href="galeria.html?p=henrique">Henrique Sena</a></li>
+                </ul>
+            </noscript>
         </div>
     </section>
 
@@ -106,5 +83,6 @@
 </footer>
 
 <script src="main.js" defer></script>
+<script src="portfolio.js" defer></script>
 </body>
 </html>
