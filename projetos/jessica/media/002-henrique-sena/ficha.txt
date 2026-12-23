@@ -1,0 +1,10 @@
+CASE_DESTAQUE:TRUE
+NOME_CLIENTE:Henrique Sena
+NOME_EMPRESA:Henrique Sena
+SEGMENTO:Fotografia
+SERVIÇO:Branding
+ENTREGAS:Monograma, Identidade visual, Lettering, Portfólio digital
+TAG:{{SERVIÇO}} · {{SEGMENTO}}
+DESCRIÇÃO:Um fotógrafo que documenta viagens e momentos precisava de uma marca que não competisse com o próprio trabalho.
+PARAGRAFO:O monograma foi desenhado para funcionar em uma linha só, discreto o suficiente para assinar sem interromper a imagem.
+DEPOIMENTO:Precisava de uma assinatura que não roubasse a cena das minhas fotos. O monograma é tão discreto quanto marcante, uso em tudo.

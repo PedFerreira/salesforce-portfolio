@@ -1,0 +1,13 @@
+{
+  "name": "pedroferreira-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "jessica": "node projetos/jessica/scripts/gerar-cases.mjs",
+    "montar": "bash scripts/montar-site.sh",
+    "drive:teste": "node projetos/jessica/scripts/drive-teste.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

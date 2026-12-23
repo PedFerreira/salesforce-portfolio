@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Galeria · Estúdio Jéssica Lima</title>
+    <meta name="description" content="Galeria de um projeto de identidade visual do Estúdio Jéssica Lima.">
+    <script>
+        // Chegando pelo card do portfólio (match cut): define a classe antes de
+        // pintar, para a transição entre páginas já valer na chegada.
+        (function () {
+            try {
+                var clip = sessionStorage.getItem('jl-matchcut');
+                if (clip && /^inset\([\d.% ]+\)$/.test(clip)) {
+                    document.documentElement.classList.add('fx-matchcut');
+                    document.documentElement.style.setProperty('--mc-from', clip);
+                }
+                sessionStorage.removeItem('jl-matchcut');
+            } catch (e) {}
+        })();
+    </script>
+    <meta name="theme-color" content="#F9F6EF">
+    <meta property="og:title" content="Estúdio Jéssica Lima · Marcas que sentem.">
+    <meta property="og:description" content="Identidades visuais autorais criadas com estratégia e sensibilidade para negócios que desejam crescer com propósito e presença.">
+    <meta property="og:image" content="img/retrato-1800.webp">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="preload" href="fonts/CormorantInfant-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/Urbanist-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page galeria">
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="header" id="header">
+    <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="Estúdio Jéssica Lima, início">
+            <img src="img/wordmark-ink.png" width="1160" height="90" alt="Estúdio Jéssica Lima">
+        </a>
+        <nav class="nav" id="nav" aria-label="Principal">
+            <a href="sobre.html">Sobre</a>
+            <a href="servicos.html">Serviços</a>
+            <a href="portfolio.html" aria-current="page">Portfólio</a>
+            <a class="nav-cta" href="index.html#contato">Orçamento</a>
+        </nav>
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+            <span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main id="conteudo">
+
+    <!-- GALERIA: modelo único, preenchido por galeria.js a partir de cases/cases.json (?p=slug) -->
+    <section class="g-hero" aria-labelledby="g-nome">
+        <div class="g-hero-frame">
+            <img class="g-hero-img" id="g-hero-img" alt="" width="800" height="800">
+            <script>
+                // Mesma foto do hover do card. Definida já no parse (sem esperar o JSON)
+                // para a transição match cut encontrar a foto correspondente na chegada.
+                (function () {
+                    var slug = (new URLSearchParams(location.search).get('p') || '').replace(/[^a-z0-9-]/g, '');
+                    if (slug) document.getElementById('g-hero-img').src = 'cases/' + slug + '/hero.webp';
+                })();
+            </script>
+        </div>
+        <div class="wrap g-hero-copy">
+            <p class="eyebrow" id="g-tag"></p>
+            <h1 class="g-title" id="g-nome">Carregando projeto…</h1>
+        </div>
+    </section>
+
+    <section class="section g-info" aria-label="Sobre o projeto">
+        <div class="wrap g-info-grid">
+            <div class="g-text" id="g-texto"></div>
+            <div class="g-side">
+                <div class="g-deliver">
+                    <p class="index">Entregues</p>
+                    <ul id="g-entregas"></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="g-carousel" aria-label="Fotos do projeto em sequência">
+        <div class="g-track" id="g-track"></div>
+    </section>
+
+    <!-- Grade de ponta a ponta: cada linha com uma quantidade de colunas (galeria.js) -->
+    <section class="g-grid" id="g-grid" aria-label="Fotos do projeto"></section>
+
+    <!-- Depoimento do cliente (DEPOIMENTO da ficha.txt; hoje FICTÍCIO) -->
+    <section class="section g-quote" id="g-quote" hidden aria-label="Depoimento do cliente">
+        <div class="wrap">
+            <p class="index">Depoimento</p>
+            <figure>
+                <blockquote id="g-quote-texto"></blockquote>
+                <figcaption><strong id="g-quote-nome"></strong><span id="g-quote-papel"></span></figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <nav class="wrap g-next" aria-label="Outros projetos">
+        <a class="link-line" href="portfolio.html">Voltar ao portfólio</a>
+        <a class="g-next-link" id="g-next" href="portfolio.html"><span>Próximo projeto</span><strong id="g-next-nome"></strong></a>
+    </nav>
+
+</main>
+
+<footer class="footer">
+    <div class="wrap footer-top">
+        <img class="footer-logo" src="img/wordmark-cream.png" width="1061" height="240" alt="Estúdio Jéssica Lima" loading="lazy">
+        <p class="footer-tag">Marcas que sentem,<br>conectam e inspiram.</p>
+        <nav class="footer-nav" aria-label="Rodapé">
+            <a href="sobre.html">Sobre</a>
+            <a href="servicos.html">Serviços</a>
+            <a href="portfolio.html">Portfólio</a>
+            <a href="index.html#manifesto">Manifesto</a>
+            <a href="index.html#metodo">Método</a>
+            <a href="index.html#contato">Contato</a>
+        </nav>
+    </div>
+    <div class="wrap footer-bottom">
+        <p>© <span id="year">2026</span> Estúdio Jéssica Lima</p>
+        <p class="footer-social">
+            <a href="https://www.instagram.com/jessicalima.design/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://br.pinterest.com/jessicalimdesign/" target="_blank" rel="noopener">Pinterest</a>
+            <a href="https://wa.me/message/RYHF5ARPY2UOH1" target="_blank" rel="noopener">WhatsApp</a>
+        </p>
+        <p><a href="/">Projeto do portfólio de Pedro Ferreira</a></p>
+    </div>
+</footer>
+
+<script src="main.js" defer></script>
+<script src="galeria.js" defer></script>
+</body>
+</html>

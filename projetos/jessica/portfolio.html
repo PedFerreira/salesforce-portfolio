@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portfólio · Estúdio Jéssica Lima</title>
+    <meta name="description" content="Projetos de identidade visual criados pelo Estúdio Jéssica Lima.">
+    <meta name="theme-color" content="#F9F6EF">
+    <meta property="og:title" content="Estúdio Jéssica Lima · Marcas que sentem.">
+    <meta property="og:description" content="Identidades visuais autorais criadas com estratégia e sensibilidade para negócios que desejam crescer com propósito e presença.">
+    <meta property="og:image" content="img/retrato-1800.webp">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="preload" href="fonts/CormorantInfant-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/Urbanist-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="header" id="header">
+    <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="Estúdio Jéssica Lima, início">
+            <img src="img/wordmark-ink.png" width="1160" height="90" alt="Estúdio Jéssica Lima">
+        </a>
+        <nav class="nav" id="nav" aria-label="Principal">
+            <a href="sobre.html">Sobre</a>
+            <a href="servicos.html">Serviços</a>
+            <a href="portfolio.html" aria-current="page">Portfólio</a>
+            <a class="nav-cta" href="index.html#contato">Orçamento</a>
+        </nav>
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+            <span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main id="conteudo">
+
+    <!-- PORTFÓLIO (projetos reais; fotos e depoimentos PROVISÓRIOS, ver media/) -->
+    <section class="section section-soft" id="portfolio">
+        <div class="wrap">
+            <header class="section-head section-head-row">
+                <div>
+                    <p class="index reveal">Portfólio</p>
+                    <h1 class="section-title reveal">Marcas que já <em>sentem</em>.</h1>
+                </div>
+                <a class="link-line reveal" href="https://www.instagram.com/jessicalima.design/" target="_blank" rel="noopener">Ver mais no Instagram</a>
+            </header>
+
+            <!-- Cards gerados a partir de cases/cases.json (portfolio.js), que vem de media/ -->
+            <div class="works" id="works" aria-live="polite"></div>
+            <noscript>
+                <p class="works-fallback">Ative o JavaScript para ver os projetos, ou veja no <a href="https://www.instagram.com/jessicalima.design/">Instagram</a>.</p>
+            </noscript>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="wrap footer-top">
+        <img class="footer-logo" src="img/wordmark-cream.png" width="1061" height="240" alt="Estúdio Jéssica Lima" loading="lazy">
+        <p class="footer-tag">Marcas que sentem,<br>conectam e inspiram.</p>
+        <nav class="footer-nav" aria-label="Rodapé">
+            <a href="sobre.html">Sobre</a>
+            <a href="servicos.html">Serviços</a>
+            <a href="portfolio.html">Portfólio</a>
+            <a href="index.html#manifesto">Manifesto</a>
+            <a href="index.html#metodo">Método</a>
+            <a href="index.html#contato">Contato</a>
+        </nav>
+    </div>
+    <div class="wrap footer-bottom">
+        <p>© <span id="year">2026</span> Estúdio Jéssica Lima</p>
+        <p class="footer-social">
+            <a href="https://www.instagram.com/jessicalima.design/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://br.pinterest.com/jessicalimdesign/" target="_blank" rel="noopener">Pinterest</a>
+            <a href="https://wa.me/message/RYHF5ARPY2UOH1" target="_blank" rel="noopener">WhatsApp</a>
+        </p>
+        <p><a href="/">Projeto do portfólio de Pedro Ferreira</a></p>
+    </div>
+</footer>
+
+<script src="main.js" defer></script>
+<script src="portfolio.js" defer></script>
+</body>
+</html>

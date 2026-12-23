@@ -1,8 +1,10 @@
 # Publica pedroferreira.site no GitHub Pages:
 #   /        -> portfólio estático (index.html, css/, js/)
-#   /poker/  -> Planning Poker (export estático do Next.js em poker-app/)
-#   /barber/ -> site institucional de barbearia (estático, em barber/)
-#   /jessica/ -> site do Estúdio Jéssica Lima (estático, em jessica/)
+#   /poker/  -> Planning Poker (export estático do Next.js em projetos/poker/)
+#   /barber/ -> site institucional de barbearia (estático, em projetos/barber/)
+#   /jessica/ -> site do Estúdio Jéssica Lima (projetos/jessica/ + cases gerados de projetos/jessica/media/)
+#
+# Montagem do site em scripts/montar-site.sh (o mesmo passo da futura publicação na Cloudflare).
 #
 # Requer, em Settings -> Pages, "Source: GitHub Actions".
 # Variáveis (Settings -> Secrets and variables -> Actions -> Variables).
@@ -35,7 +37,14 @@ jobs:
           # Mesmo Node/npm (24/11) que gerou o package-lock.json
           node-version: 24
           cache: npm
-          cache-dependency-path: poker-app/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            projetos/poker/package-lock.json
+
+      - name: Gerar os cases do site da Jéssica (fotos e dados)
+        run: |
+          npm ci
+          npm run jessica
 
       - name: Verificar variáveis do Planning Poker
         env:
@@ -49,11 +58,11 @@ jobs:
             echo "::warning::TURNSTILE_SITE_KEY não configurada — login anônimo sem captcha."
 
       - name: Instalar dependências do Planning Poker
-        working-directory: poker-app
+        working-directory: projetos/poker
         run: npm ci
 
       - name: Build do Planning Poker
-        working-directory: poker-app
+        working-directory: projetos/poker
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
@@ -62,14 +71,7 @@ jobs:
         run: npm run build
 
       - name: Montar o site
-        run: |
-          mkdir -p _site
-          cp index.html CNAME _site/
-          cp -r css js _site/
-          cp -r poker-app/out _site/poker
-          cp -r barber _site/barber
-          cp -r jessica _site/jessica
-          touch _site/.nojekyll
+        run: bash scripts/montar-site.sh
 
       - uses: actions/configure-pages@v6
 
