@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Página não encontrada</title>
+<script>
+    // GitHub Pages usa um 404.html só, na raiz do domínio. Endereços do site da
+    // Jéssica vão para a página de erro dele. (Na Cloudflare, /jessica/404.html
+    // é entregue direto e este desvio não roda.)
+    if (location.pathname.indexOf('/jessica/') === 0) location.replace('/jessica/404.html');
+</script>
+<style>
+    html, body { height: 100%; margin: 0; }
+    body { display: grid; place-items: center; text-align: center; background: #0b0d12; color: #c9ced8; font: 1rem/1.6 system-ui, sans-serif; }
+    a { color: #fff; }
+</style>
+</head>
+<body>
+<main>
+    <p>Página não encontrada.</p>
+    <p><a href="/">Voltar ao início</a></p>
+</main>
+</body>
+</html>

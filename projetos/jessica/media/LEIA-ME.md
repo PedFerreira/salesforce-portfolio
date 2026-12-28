@@ -16,6 +16,23 @@ O comando cria `projetos/jessica/cases/`. Essa pasta é gerada, então não edit
 >
 > Troque tudo pelo material real antes de divulgar o site.
 
+## Importar um case recebido
+
+Quando o material chega em alta (zip com PNG ou JPG grandes), não copie direto para cá. Primeiro extraia o zip. Depois rode o importador, que reduz as fotos e corrige os nomes:
+
+```
+npm run jessica:importar -- "C:/caminho/da/pasta/extraida" 006-nome-do-cliente
+```
+
+O importador:
+- acha a pasta com `ficha.txt` e `galeria/`;
+- reduz as fotos para JPG: hero com 2400 px, demais com 1600 px. Os originais ficam fora do git, com a Jéssica;
+- numera as fotos sem número, em ordem alfabética;
+- troca espaços por hífens;
+- avisa quando uma foto não tem descrição no nome.
+
+Depois confira o `ficha.txt` e rode `npm run jessica`. Para saber por que os originais não vão para o git, veja `docs/desempenho-galerias.md`.
+
 ## Estrutura
 
 ```

@@ -24,7 +24,7 @@ copiar() {
 
 rm -rf _site
 mkdir -p _site
-cp index.html CNAME _site/
+cp index.html 404.html CNAME _site/
 cp -r css js _site/
 cp -r projetos/poker/out _site/poker
 copiar barber

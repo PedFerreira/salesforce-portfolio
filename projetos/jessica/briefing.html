@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <!-- Página oculta: sem link no site, fora dos buscadores. Compartilhada direto com cada cliente. -->
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    <title>Briefing · Estúdio Jéssica Lima</title>
+    <meta name="theme-color" content="#F9F6EF">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="preload" href="fonts/CormorantInfant-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/Urbanist-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="briefing.css">
+</head>
+<body class="bf">
+
+<header class="bf-top">
+    <a class="bf-brand-link" href="index.html" aria-label="Estúdio Jéssica Lima: ir para o site"><img class="bf-brand" src="img/wordmark-ink.png" width="1160" height="90" alt=""></a>
+    <p class="bf-count" id="bf-count" aria-live="polite"></p>
+    <div class="bf-progress" aria-hidden="true"><span id="bf-bar"></span></div>
+</header>
+
+<main class="bf-main" id="bf-main">
+    <!-- as telas são montadas por briefing.js -->
+    <noscript><p class="bf-noscript">Este briefing precisa de JavaScript ativado. Se preferir, fale com o estúdio pelo <a href="https://wa.me/message/RYHF5ARPY2UOH1">WhatsApp</a>.</p></noscript>
+</main>
+
+<footer class="bf-foot">
+    <button class="bf-back" id="bf-back" type="button" hidden>
+        <span aria-hidden="true">↑</span> Voltar
+    </button>
+    <p class="bf-saved" id="bf-saved" aria-live="polite"></p>
+</footer>
+
+<div class="bf-grain" aria-hidden="true"></div>
+
+<script src="briefing-perguntas.js" defer></script>
+<script src="briefing.js" defer></script>
+</body>
+</html>

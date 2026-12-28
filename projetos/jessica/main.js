@@ -264,7 +264,13 @@ var casesJson = (function () {
     });
     window.addEventListener('blur', function () { show(); });
     window.addEventListener('focus', function () { hide(); });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) show(); });
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) show(); else if (document.hasFocus()) hide();
+    });
+    // Ao sair, a página fica escondida (escudo ligado) e o navegador a guarda assim
+    // no cache de voltar/avançar. Ao voltar, ela é restaurada sem novo carregamento:
+    // desligar o escudo aqui.
+    window.addEventListener('pageshow', function (e) { if (e.persisted) hide(); });
     window.addEventListener('beforeprint', function () { show(); });
     window.addEventListener('afterprint', function () { if (document.hasFocus()) hide(); });
 })();

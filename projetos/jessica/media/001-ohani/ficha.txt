@@ -1,0 +1,10 @@
+CASE_DESTAQUE:TRUE
+NOME_CLIENTE:João
+NOME_EMPRESA:Ohani
+SEGMENTO:Velas e Aromatizantes
+SERVIÇO:Identidade Visual
+ENTREGAS:Identidade visual, Ilustrações, Embalagem, Comunicação visual
+TAG:{{SERVIÇO}} · {{SEGMENTO}}
+DESCRIÇÃO: A Ohani transforma afeto em fragrância, e a marca precisava carregar esse cuidado artesanal em cada aplicação.
+PARAGRAFO: Ela nasceu do desejo de transformar ambientes em experiências de acolhimento e bem-estar por meio de fragrâncias. Sua nova identidade visual traduz essa essência em uma expressão sofisticada, orgânica e sensorial, valorizando o cuidado artesanal e fortalecendo a presença da marca para acompanhar seus próximos passos.
+DEPOIMENTO:
