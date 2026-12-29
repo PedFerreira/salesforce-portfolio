@@ -40,10 +40,14 @@
 
     <!-- ABERTURA -->
     <section class="hero" id="inicio">
+        <!-- Foto inteira ocupando a tela; texto por cima, à esquerda (no celular, embaixo) -->
+        <div class="hero-bg">
+            <img src="img/retrato-1800.webp" srcset="img/retrato-1000.webp 1000w, img/retrato-1800.webp 1800w" sizes="100vw" width="1800" height="1013" alt="Retrato em preto e branco de Jéssica Lima, sentada à mesa com as mãos apoiadas sob o queixo" fetchpriority="high">
+        </div>
         <div class="wrap hero-grid">
             <div class="hero-copy">
                 <p class="eyebrow reveal">Branding &amp; identidade visual</p>
-                <h1 class="hero-title reveal">Marcas que <em>sentem</em>, conectam e inspiram.</h1>
+                <h1 class="hero-title reveal"><span class="hero-linha">Marcas que <em>sentem</em>,</span> <span class="hero-linha">conectam e inspiram.</span></h1>
                 <blockquote class="hero-quote reveal">
                     <p>Identidade visual não é sobre o que uma marca mostra, mas sobre o que ela faz <em>sentir</em>.</p>
                     <cite>Jéssica Lima</cite>
@@ -54,18 +58,12 @@
                 </div>
             </div>
 
-            <div class="hero-figure reveal">
-                <div class="arch">
-                    <img src="img/retrato-1000.webp" srcset="img/retrato-1000.webp 1000w, img/retrato-1800.webp 1800w" sizes="(max-width: 860px) 90vw, 44vw" width="1800" height="1013" alt="Retrato em preto e branco de Jéssica Lima, sentada à mesa com as mãos apoiadas sob o queixo" fetchpriority="high">
-                </div>
-                <img class="selo" src="img/selo.png" width="600" height="600" alt="" aria-hidden="true">
-            </div>
         </div>
 
-        <!-- Números: "oito anos" vem do texto do site atual; os demais derivam dos serviços reais. -->
+        <!-- Números: anos desde 2017 (bio do Instagram), calculados em main.js; os demais derivam dos serviços reais. -->
         <div class="wrap">
         <dl class="hero-meta reveal">
-            <div><dt>8 anos</dt><dd>transformando sentimentos em marcas</dd></div>
+            <div><dt><span data-anos-desde="2017">9</span> anos</dt><dd>transformando sentimentos em marcas</dd></div>
             <div><dt>3 frentes</dt><dd>identidade, álbuns e templates</dd></div>
             <div><dt>100% autoral</dt><dd>nada de soluções genéricas</dd></div>
         </dl>
@@ -180,6 +178,34 @@
         <div class="quotes-viewport">
             <!-- Preenchido por main.js com o DEPOIMENTO de cada case (media/*/ficha.txt) -->
             <div class="quotes-track"></div>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM: capas dos lançamentos "New brand" (img/ig/, baixadas do perfil). Faixa que corre devagar (main.js). -->
+    <section class="ig" id="instagram" aria-labelledby="ig-title">
+        <div class="wrap ig-head">
+            <div>
+                <p class="index reveal">@jessicalima.design</p>
+                <h2 class="section-title reveal" id="ig-title">Uma marca nova<br>chega ao <em>mundo</em>.</h2>
+            </div>
+            <div class="ig-side reveal">
+                <p>Cada lançamento é contado no Instagram, onde quase 7 mil pessoas acompanham o processo do estúdio.</p>
+                <a class="link-line" href="https://www.instagram.com/jessicalima.design/" target="_blank" rel="noopener">Seguir no Instagram</a>
+            </div>
+        </div>
+        <div class="ig-viewport">
+            <ul class="ig-track" role="list">
+                <li><a class="ig-card" href="https://www.instagram.com/p/DgusyupjyoO/" target="_blank" rel="noopener"><img src="img/ig/01.webp" width="512" height="640" alt="Lançamento no Instagram: cliente sorrindo, de camisa branca, com o símbolo da nova marca em azul-marinho" loading="lazy" decoding="async"><span class="ig-card-tag" aria-hidden="true">New brand</span><span class="ig-card-go" aria-hidden="true">Ver no Instagram ↗</span></a></li>
+                <li><a class="ig-card" href="https://www.instagram.com/p/Df4rMPhoF8R/" target="_blank" rel="noopener"><img src="img/ig/02.webp" width="512" height="640" alt="Lançamento no Instagram: retrato em preto e branco de cliente diante do símbolo em linha" loading="lazy" decoding="async"><span class="ig-card-tag" aria-hidden="true">New brand</span><span class="ig-card-go" aria-hidden="true">Ver no Instagram ↗</span></a></li>
+                <li><a class="ig-card" href="https://www.instagram.com/p/DfkqmjnGcZ0/" target="_blank" rel="noopener"><img src="img/ig/03.webp" width="512" height="640" alt="Lançamento no Instagram: marca Neide Ferreira sobre fundo marrom, ao lado do retrato da cliente" loading="lazy" decoding="async"><span class="ig-card-tag" aria-hidden="true">New brand</span><span class="ig-card-go" aria-hidden="true">Ver no Instagram ↗</span></a></li>
+                <li><a class="ig-card" href="https://www.instagram.com/p/Deb4OBGEbFZ/" target="_blank" rel="noopener"><img src="img/ig/04.webp" width="512" height="640" alt="Lançamento no Instagram: cliente de gola alta preta diante de um monograma em linhas claras" loading="lazy" decoding="async"><span class="ig-card-tag" aria-hidden="true">New brand</span><span class="ig-card-go" aria-hidden="true">Ver no Instagram ↗</span></a></li>
+                <li><a class="ig-card" href="https://www.instagram.com/p/DeSZWD9klff/" target="_blank" rel="noopener"><img src="img/ig/05.webp" width="512" height="640" alt="Lançamento no Instagram: marca Helim em letras brancas sobre fundo preto" loading="lazy" decoding="async"><span class="ig-card-tag" aria-hidden="true">New brand</span><span class="ig-card-go" aria-hidden="true">Ver no Instagram ↗</span></a></li>
+                <li><a class="ig-card" href="https://www.instagram.com/p/DeHWWf0kco3/" target="_blank" rel="noopener"><img src="img/ig/06.webp" width="512" height="640" alt="Lançamento no Instagram: cliente de blazer branco em seu escritório" loading="lazy" decoding="async"><span class="ig-card-tag" aria-hidden="true">New brand</span><span class="ig-card-go" aria-hidden="true">Ver no Instagram ↗</span></a></li>
+                <li><a class="ig-card" href="https://www.instagram.com/p/Ddj1YjGGTq9/" target="_blank" rel="noopener"><img src="img/ig/07.webp" width="512" height="640" alt="Lançamento no Instagram: marca de vídeo ao lado de uma mão segurando o celular" loading="lazy" decoding="async"><span class="ig-card-tag" aria-hidden="true">New brand</span><span class="ig-card-go" aria-hidden="true">Ver no Instagram ↗</span></a></li>
+                <li><a class="ig-card" href="https://www.instagram.com/p/DdSmSwaDKwb/" target="_blank" rel="noopener"><img src="img/ig/08.webp" width="512" height="640" alt="Lançamento no Instagram: monograma na tela de um notebook, com um celular ao lado" loading="lazy" decoding="async"><span class="ig-card-tag" aria-hidden="true">New brand</span><span class="ig-card-go" aria-hidden="true">Ver no Instagram ↗</span></a></li>
+                <li><a class="ig-card" href="https://www.instagram.com/p/DaTavArmSUn/" target="_blank" rel="noopener"><img src="img/ig/09.webp" width="512" height="640" alt="Lançamento no Instagram: monograma em branco sobre a fachada de uma casa moderna" loading="lazy" decoding="async"><span class="ig-card-tag" aria-hidden="true">New brand</span><span class="ig-card-go" aria-hidden="true">Ver no Instagram ↗</span></a></li>
+                <li><a class="ig-card" href="https://www.instagram.com/p/DZGHmJlGUjs/" target="_blank" rel="noopener"><img src="img/ig/10.webp" width="512" height="640" alt="Lançamento no Instagram: cliente com as mãos cruzadas e o símbolo da marca ao fundo" loading="lazy" decoding="async"><span class="ig-card-tag" aria-hidden="true">New brand</span><span class="ig-card-go" aria-hidden="true">Ver no Instagram ↗</span></a></li>
+            </ul>
         </div>
     </section>
 

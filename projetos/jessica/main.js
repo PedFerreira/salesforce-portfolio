@@ -1,3 +1,6 @@
+// Depoimento longo ganha letra menor: ' is-longo' (> 180 caracteres) ou ' is-muito-longo' (> 360).
+function tamanhoDepoimento(t) { return t.length > 360 ? ' is-muito-longo' : t.length > 180 ? ' is-longo' : ''; }
+
 // cases/cases.json (gerado de media/): uma busca só, usada pelos cases e depoimentos da home.
 var casesJson = (function () {
     var p = null;
@@ -165,7 +168,7 @@ var casesJson = (function () {
     function start(list) {
         list.forEach(function (d, k) {
             var f = el('figure', 'quote');
-            f.appendChild(el('blockquote', 'quote-text', d.texto));
+            f.appendChild(el('blockquote', 'quote-text' + tamanhoDepoimento(d.texto), d.texto));
             var by = el('figcaption', 'quote-by');
             by.appendChild(el('strong', null, d.nome));
             if (d.papel) by.appendChild(el('span', null, d.papel));
@@ -205,7 +208,7 @@ var casesJson = (function () {
             var a = document.createElement('a');
             a.className = 'case';
             a.href = 'galeria.html?p=' + encodeURIComponent(c.slug);
-            a.setAttribute('aria-label', c.nome + ': ver a galeria do projeto');
+            a.setAttribute('aria-label', (c.nomeCurto || c.nome) + ': ver a galeria do projeto');
             var left = document.createElement('span'); left.className = 'case-left';
             var thumbs = document.createElement('span'); thumbs.className = 'case-thumbs';
             thumbs.setAttribute('aria-hidden', 'true');
@@ -215,7 +218,7 @@ var casesJson = (function () {
                 thumbs.appendChild(i);
             });
             left.appendChild(thumbs);
-            var name = document.createElement('span'); name.className = 'case-name'; name.textContent = c.nome;
+            var name = document.createElement('span'); name.className = 'case-name'; name.textContent = c.nomeCurto || c.nome;
             a.appendChild(left); a.appendChild(name);
             li.appendChild(a); list.appendChild(li);
         });
@@ -274,3 +277,155 @@ var casesJson = (function () {
     window.addEventListener('beforeprint', function () { show(); });
     window.addEventListener('afterprint', function () { if (document.hasFocus()) hide(); });
 })();
+
+// Chegada por link com âncora vinda de outra página (ex.: "Orçamento" -> index.html#contato).
+// O navegador salta para a âncora logo no início, mas o conteúdo acima ainda cresce
+// (lista de cases, fotos), e a página parava em outra seção. Enquanto a página
+// cresce nos primeiros segundos, e se a pessoa ainda não rolou, volta para a âncora.
+(function () {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = id && document.getElementById(id);
+    if (!target || !('ResizeObserver' in window)) return;
+    var mexeu = false;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) {
+        window.addEventListener(e, function () { mexeu = true; }, { once: true, passive: true });
+    });
+    function ir() { if (!mexeu) target.scrollIntoView({ behavior: 'instant', block: 'start' }); }
+    var ro = new ResizeObserver(ir);
+    ro.observe(document.body);
+    window.addEventListener('load', ir);
+    setTimeout(function () { ro.disconnect(); }, 4000);
+})();
+
+// Instagram (home): a faixa de lançamentos corre devagar para a esquerda e para
+// com o mouse em cima ou com foco no teclado. Movimento reduzido: rolagem manual.
+(function () {
+    var track = document.querySelector('.ig-track');
+    if (!track) return;
+    var box = track.parentElement;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { box.classList.add('is-static'); return; }
+    var originais = Array.prototype.slice.call(track.children);
+    originais.forEach(function (li) {                       // cópia para o laço sem emenda
+        var c = li.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        c.querySelector('a').tabIndex = -1;
+        track.appendChild(c);
+    });
+    var x = 0, v = 0, alvo = -32, last = 0, setW = 0, raf = 0, visivel = false;
+    function medir() { setW = track.scrollWidth / 2; }
+    medir();
+    window.addEventListener('resize', medir);
+    track.querySelectorAll('img').forEach(function (i) { i.addEventListener('load', medir); });
+    box.addEventListener('mouseenter', function () { alvo = 0; });
+    box.addEventListener('mouseleave', function () { alvo = -32; });
+    box.addEventListener('focusin', function () { alvo = 0; });
+    box.addEventListener('focusout', function () { alvo = -32; });
+    function frame(t) {
+        var dt = last ? Math.min(.05, (t - last) / 1000) : 0;
+        last = t;
+        v += (alvo - v) * Math.min(1, dt * 3);
+        x += v * dt;
+        if (setW) { while (x <= -setW) x += setW; while (x > 0) x -= setW; }
+        track.style.transform = 'translate3d(' + x + 'px,0,0)';
+        raf = visivel ? requestAnimationFrame(frame) : 0;
+    }
+    new IntersectionObserver(function (en) {
+        visivel = en[0].isIntersecting;
+        if (visivel && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+    }).observe(box);
+})();
+
+// Trajetória (sobre): blocos [data-paises]. Cada um alterna o país no título
+// (com a lista embaixo marcando o atual) quando está na tela. O bloco com
+// .journey-num conta os anos desde 2017; o bloco com [data-mapa] carrega
+// img/mapa.svg e destaca o país atual, com uma linha saindo do Brasil.
+(function () {
+    var blocos = document.querySelectorAll('[data-paises]');
+    if (!blocos.length) return;
+    var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var svgTexto = null;
+    function mapaSvg() {
+        if (!svgTexto) svgTexto = fetch('img/mapa.svg').then(function (r) { return r.ok ? r.text() : ''; });
+        return svgTexto;
+    }
+    function pos(svg, iso) {
+        var g = svg.querySelector('#pino-' + iso);
+        var m = /translate\(([-\d.]+)[ ,]+([-\d.]+)\)/.exec(g.getAttribute('transform'));
+        return [Number(m[1]), Number(m[2])];
+    }
+
+    blocos.forEach(function (sec) {
+        var word = sec.querySelector('.journey-word');
+        var itens = Array.prototype.slice.call(sec.querySelectorAll('.journey-list li'));
+        var num = sec.querySelector('.journey-num');
+        var caixaMapa = sec.querySelector('[data-mapa]');
+        var svg = null, rota = null, k = 0, timer = 0;
+
+        function mostrarNoMapa() {
+            if (!svg) return;
+            var iso = itens[k].dataset.iso;
+            svg.querySelectorAll('.is-on').forEach(function (n) { n.classList.remove('is-on'); });
+            var pais = svg.querySelector('#mapa-' + iso), pino = svg.querySelector('#pino-' + iso);
+            if (pais) pais.classList.add('is-on');
+            if (pino) pino.classList.add('is-on');
+            // linha do Brasil até o país (arco); no próprio Brasil, sem linha
+            if (iso === 'BRA') { rota.setAttribute('d', ''); return; }
+            var o = pos(svg, 'BRA'), d = pos(svg, iso);
+            var mx = (o[0] + d[0]) / 2, my = (o[1] + d[1]) / 2, dist = Math.hypot(d[0] - o[0], d[1] - o[1]);
+            rota.setAttribute('d', 'M' + o[0] + ' ' + o[1] + 'Q' + mx + ' ' + (my - dist * .35) + ' ' + d[0] + ' ' + d[1]);
+            var len = rota.getTotalLength();
+            rota.style.transition = 'none';
+            rota.style.strokeDasharray = len; rota.style.strokeDashoffset = reduzido ? 0 : len;
+            void rota.getBoundingClientRect();
+            rota.style.transition = '';
+            rota.style.strokeDashoffset = 0;
+        }
+        function marcar() {
+            itens.forEach(function (li, j) { li.classList.toggle('is-on', j === k); });
+            mostrarNoMapa();
+        }
+        function proximo() {
+            k = (k + 1) % itens.length;
+            word.classList.add('is-out');
+            setTimeout(function () {
+                word.textContent = itens[k].dataset.p;
+                word.classList.remove('is-out'); word.classList.add('is-in');
+                void word.offsetWidth;                          // aplica a posição de entrada
+                word.classList.remove('is-in');
+                marcar();
+            }, 225);
+        }
+
+        if (caixaMapa) mapaSvg().then(function (t) {
+            if (!t) return;
+            caixaMapa.innerHTML = t;
+            svg = caixaMapa.querySelector('svg');
+            rota = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            rota.setAttribute('class', 'mapa-rota');
+            svg.insertBefore(rota, svg.querySelector('.mapa-pinos'));
+            mostrarNoMapa();
+        });
+
+        var anos = num ? new Date().getFullYear() - Number(num.dataset.desde) : 0;
+        if (reduzido) { if (num) num.textContent = anos; marcar(); return; }   // sem troca automática
+        new IntersectionObserver(function (en) {
+            if (!en[0].isIntersecting) { clearInterval(timer); timer = 0; return; }
+            if (num && !num.dataset.contou) {
+                num.dataset.contou = '1';
+                var t0 = performance.now(), dur = 1600;
+                (function passo(t) {
+                    var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+                    num.textContent = Math.round(anos * e);
+                    if (p < 1) requestAnimationFrame(passo);
+                })(t0);
+            }
+            marcar();
+            if (!timer) timer = setInterval(proximo, 1300);
+        }, { threshold: .3 }).observe(sec);
+    });
+})();
+
+// "N anos" calculado a partir do ano de fundação (2017), para não envelhecer no texto.
+document.querySelectorAll('[data-anos-desde]').forEach(function (el) {
+    el.textContent = new Date().getFullYear() - Number(el.dataset.anosDesde);
+});

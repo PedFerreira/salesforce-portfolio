@@ -1,0 +1,10 @@
+CASE_DESTAQUE:	TRUE
+NOME_CLIENTE:Amanda Cavalli
+NOME_EMPRESA:Lembre-me
+SEGMENTO: Presentes e Papelaria afetiva
+SERVIÇO:Identidade Visual
+ENTREGAS:Identidade visual, ilustrações, design papelaria
+TAG:{{SERVIÇO}} · {{SEGMENTO}}
+DESCRIÇÃO:Presentes que abraçam. Memórias que permanecem.
+PARAGRAFO:A Lembre-me nasceu do desejo de transformar o gesto de presentear em uma expressão de carinho e afeto. Para traduzir essa essência, desenvolvemos uma identidade visual que equilibra delicadeza, elegância e acolhimento, criando uma marca sensível, mas também sofisticada e versátil. Cada escolha foi pensada para transmitir o cuidado presente em cada detalhe e acompanhar a marca em suas diferentes possibilidades, tornando cada presente uma lembrança especial.
+DEPOIMENTO:

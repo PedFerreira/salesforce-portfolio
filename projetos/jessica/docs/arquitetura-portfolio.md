@@ -75,6 +75,8 @@ Ficam registradas para o caso de o volume crescer muito. Notas de 1 (pior) a 5 (
 
 ## 3. Fase 2: área privada do cliente (PENDENTE, para mais à frente)
 
+> **Atualizado em 28/12/2026:** o estudo completo está em [area-do-cliente.md](area-do-cliente.md). Ele troca o Supabase por Worker + D1 + código por e-mail, todo na Cloudflare. O texto abaixo fica como histórico.
+
 **Objetivo:** o cliente entra no site com login e baixa os arquivos do projeto dele. A Jéssica organiza tudo no **Google Drive do Workspace** dela.
 
 ```

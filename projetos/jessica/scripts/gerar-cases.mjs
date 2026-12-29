@@ -51,6 +51,8 @@ function ficha(txt) {
         const k = chave(line.slice(0, i)), v = line.slice(i + 1).trim();
         if (k === 'PARAGRAFO') { if (v) f.PARAGRAFO.push(v); } else f[k] = v;
     }
+    // DEPOIMENTO: o site já põe as aspas; tira as que vierem na ficha
+    if (f.DEPOIMENTO) f.DEPOIMENTO = f.DEPOIMENTO.replace(/^["“”'‘’«\s]+|["“”'‘’»\s]+$/g, '');
     // TAG pode usar {{CAMPO}} de outros campos
     if (f.TAG) f.TAG = f.TAG.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (_, k) => f[chave(k)] || '').replace(/^[\s·|-]+|[\s·|-]+$/g, '');
     return f;
@@ -134,6 +136,8 @@ async function gerarCase(pasta) {
 
     return {
         slug, nome,
+        // nome sem complemento ("Henrique Sena - Fotografia" -> "Henrique Sena"), para listas curtas
+        nomeCurto: nome.split(/\s+[-–—]\s+/)[0],
         cliente: f.NOME_CLIENTE || '',
         servico: f.SERVICO || '', segmento: f.SEGMENTO || '',
         tag: f.TAG || [f.SERVICO, f.SEGMENTO].filter(Boolean).join(' · '),

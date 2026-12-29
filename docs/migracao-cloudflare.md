@@ -1,5 +1,7 @@
 # Migração para a Cloudflare
 
+> **Atualizado em 29/12/2026:** por ora, migra **só o site da Jéssica**, numa conta Cloudflare em nome dela. O passo a passo está em [cloudflare-conta-cliente.md](cloudflare-conta-cliente.md). O portfólio do Pedro, `/barber/` e `/poker/` continuam no GitHub Pages. O plano abaixo vale para quando eles migrarem.
+
 Plano para tirar o site todo do GitHub Pages: portfólio, `/poker/`, `/barber/` e o site do Estúdio Jéssica Lima.
 O destino é a Cloudflare. Com isso, o repositório pode virar privado.
 O acesso ao Google Drive da Jéssica fica para a fase 2, a área do cliente. Está **anotado aqui para fazermos mais à frente** (seção 7); o site público não lê nada do Drive.

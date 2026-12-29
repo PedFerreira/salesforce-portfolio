@@ -188,20 +188,6 @@ em { font-style: italic; }
 .hero-quote cite::before { content: "— "; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2.2rem; }
 
-.hero-figure { position: relative; padding: 0 0 2rem 2rem; }
-.arch {
-    aspect-ratio: 4 / 5;
-    border-radius: 999px 999px 0 0;
-    overflow: hidden;
-    background: #d9d8d6;
-}
-.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.04); }
-.selo {
-    position: absolute; left: 0; bottom: 0;
-    width: clamp(110px, 12vw, 160px);
-    padding: 14px; background: var(--paper); border-radius: 50%;
-    animation: spin 40s linear infinite;
-}
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .hero-meta {
@@ -504,7 +490,7 @@ html.fx-matchcut::view-transition-new(root) { animation: 600ms ease 250ms both v
     .quotes-track { transition: none; }
 }
 .work-tag { font-size: .7rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--clay-text); }
-.work h3 { margin: .45rem 0 .4rem; font-family: var(--serif); font-size: var(--text-h3); color: var(--ink); }
+.work h3 { margin: .45rem 0 .4rem; font-family: var(--serif); font-size: var(--text-h3); line-height: 1.15; color: var(--ink); }
 .work p { font-size: .95rem; color: rgba(35, 35, 35, .78); }
 
 /* Sobre */
@@ -564,7 +550,7 @@ html.fx-matchcut::view-transition-new(root) { animation: 600ms ease 250ms both v
 
 @media (prefers-reduced-motion: reduce) {
     .js .reveal { opacity: 1; transform: none; transition: none; }
-    .selo, .cta-selo { animation: none; }
+    .cta-selo { animation: none; }
     .service h3, .step h3, .work-img img { transition: none; }
     .principles li:hover { translate: none; }
     .case::before, .case::after, .case-thumbs, .case-name { transition: none; }
@@ -609,7 +595,6 @@ html.fx-matchcut::view-transition-new(root) { animation: 600ms ease 250ms both v
     .page main > .g-hero:first-child { padding-top: 72px; }
     .g-hero-frame { height: auto; min-height: 0; aspect-ratio: 3 / 2; }
     .hero-grid { grid-template-columns: 1fr; }
-    .hero-figure { max-width: 460px; width: 100%; margin: 0 auto; }
     .method, .about { grid-template-columns: 1fr; }
     .method-aside { transform: none !important; }
     .about-photo { max-width: 520px; }
@@ -674,3 +659,105 @@ img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -we
     body > * { display: none !important; }
     body { background: #000 !important; }
 }
+
+/* ---------- Instagram (home): faixa de lançamentos ---------- */
+.ig { padding: var(--section) 0 calc(var(--section) * .8); overflow: hidden; overflow: clip; }
+.ig-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem 4rem; flex-wrap: wrap; }
+.ig-side { max-width: 26rem; display: grid; gap: 1.2rem; justify-items: start; color: var(--charcoal); }
+.ig-side p { margin: 0; }
+.ig-viewport { margin-top: clamp(2.4rem, 5vw, 4rem); }
+.ig-track { display: flex; gap: clamp(.8rem, 1.6vw, 1.4rem); width: max-content; margin: 0; padding: 0 0 2.4rem; list-style: none; will-change: transform; }
+.ig-track li:nth-child(even) { transform: translateY(2.4rem); }
+.ig-card { position: relative; display: block; width: clamp(180px, 19vw, 280px); aspect-ratio: 4 / 5; overflow: hidden; background: var(--sand); }
+.ig-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease), filter .9s var(--ease); }
+.ig-card-tag, .ig-card-go {
+    position: absolute; left: 1rem; right: 1rem; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--paper);
+    transition: opacity .5s var(--ease), transform .5s var(--ease);
+}
+.ig-card-tag { top: 1rem; opacity: 0; }
+.ig-card-go { bottom: 1rem; opacity: 0; transform: translateY(.6rem); }
+.ig-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8, 13, 36, .55), transparent 45%); opacity: 0; transition: opacity .6s var(--ease); }
+.ig-card-tag, .ig-card-go { z-index: 1; }
+.ig-card:hover img, .ig-card:focus-visible img { transform: scale(1.05); }
+.ig-card:hover::after, .ig-card:focus-visible::after { opacity: 1; }
+.ig-card:hover .ig-card-go, .ig-card:focus-visible .ig-card-go { opacity: 1; transform: none; }
+.ig-card:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
+.ig-viewport.is-static { overflow-x: auto; padding-left: var(--gutter); }
+
+/* ---------- Trajetória (sobre): anos + países ---------- */
+.journey { padding: var(--section) 0; background: var(--ink); color: var(--paper); }
+.journey-title { margin: 0; font-family: var(--serif); font-weight: 300; font-size: var(--text-h2); line-height: 1.08; }
+.journey-place { display: block; position: relative; overflow: hidden; overflow: clip; padding: .04em 0 .12em; }
+.journey-word { display: inline-block; font-style: italic; color: var(--clay); transition: transform .35s var(--ease), opacity .35s var(--ease); }
+.journey-word.is-out { transform: translateY(-70%); opacity: 0; }
+.journey-word.is-in { transform: translateY(70%); opacity: 0; transition: none; }
+.journey-list { display: flex; flex-wrap: wrap; gap: 1.1rem 1.6rem; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; list-style: none; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(249, 246, 239, .4); }
+.journey-list li { position: relative; transition: color .5s var(--ease); }
+.journey-list li.is-on { color: var(--paper); }
+.journey-list li.is-on::before { content: ""; position: absolute; left: 0; right: .22em; bottom: -.4rem; height: 1px; background: var(--clay); }
+@media (max-width: 860px) {
+    .ig-track li:nth-child(even) { transform: translateY(1.4rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .journey-word, .ig-card img, .ig-card-go { transition: none; }
+}
+
+/* ---------- Trajetória com mapa (sobre): escuro e claro ---------- */
+.atlas-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
+/* mapa maior: avança sobre a margem direita até a borda da tela */
+.atlas .atlas-mapa { margin-right: calc(-1 * var(--gutter)); }
+.atlas .journey-title { font-size: clamp(1.7rem, 2.9vw, 2.9rem); }
+/* três linhas fixas: "Traduzindo histórias" / "em marcas para" / país */
+.atlas-linha { display: block; white-space: nowrap; }
+.atlas .journey-word { white-space: nowrap; }
+/* países numa linha só, no fim da seção */
+.atlas-paises { flex-wrap: nowrap; justify-content: space-between; gap: 1rem; margin-top: clamp(2.4rem, 5vw, 4rem); padding-top: 1.6rem; border-top: 1px solid rgba(249, 246, 239, .12); }
+.atlas-paises li { white-space: nowrap; }
+@media (max-width: 600px) { .atlas-paises { font-size: .58rem; letter-spacing: .12em; gap: .5rem; } }
+@media (max-width: 370px) { .atlas-paises { font-size: .5rem; letter-spacing: .06em; gap: .35rem; } }
+.atlas-mapa { --linha: rgba(249, 246, 239, .28); --linha-on: #F9F6EF; --pais-on: rgba(167, 139, 115, .35); --rota: #F9F6EF; aspect-ratio: 1000 / 443; }
+.atlas-mapa svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mapa-paises path { fill: none; stroke: var(--linha); stroke-width: .6; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill .4s var(--ease), stroke .4s var(--ease), stroke-width .4s var(--ease); }
+.mapa-paises path.is-on { fill: var(--pais-on); stroke: var(--linha-on); stroke-width: 1.6; }
+.mapa-rota { fill: none; stroke: var(--rota); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linecap: round; transition: stroke-dashoffset .55s var(--ease); }
+.mapa-pino { opacity: 0; transition: opacity .25s var(--ease); }
+.mapa-pino.is-on { opacity: 1; }
+.mapa-ponto { fill: var(--linha-on); }
+.mapa-onda { fill: none; stroke: var(--linha-on); stroke-width: .8; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; }
+.mapa-pino.is-on .mapa-onda { animation: mapa-onda 2s var(--ease) infinite; }
+@keyframes mapa-onda { from { transform: scale(1); opacity: .9; } to { transform: scale(4.5); opacity: 0; } }
+
+.atlas--claro { background: var(--paper-soft); color: var(--ink); border-top: 1px solid var(--line); }
+.atlas--claro .journey-title { color: var(--ink); }
+.atlas--claro .journey-list { color: rgba(8, 13, 36, .38); }
+.atlas--claro .journey-list li.is-on { color: var(--ink); }
+.atlas--claro .atlas-mapa { --linha: rgba(8, 13, 36, .22); --linha-on: #080D24; --pais-on: rgba(167, 139, 115, .4); --rota: #A78B73; }
+@media (max-width: 860px) { .atlas-grid { grid-template-columns: 1fr; } .atlas .atlas-mapa { margin: 0 calc(-1 * var(--gutter)); } }
+@media (prefers-reduced-motion: reduce) { .mapa-pino.is-on .mapa-onda { animation: none; } .mapa-rota { transition: none; } }
+
+/* ---------- Abertura: foto inteira na tela ---------- */
+.hero { position: relative; padding: 0 0 clamp(2.4rem, 4.8vw, 3.9rem); }
+.hero-bg { display: block; position: absolute; top: 0; left: 0; right: 0; height: 100vh; height: 100svh; overflow: hidden; background: #d9d8d6; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transform: scale(1.3); transform-origin: 18% 62%; }
+/* véu claro à esquerda, só onde fica o texto (a parede da foto já é clara) */
+.hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(249, 246, 239, .82) 0%, rgba(249, 246, 239, .55) 28%, rgba(249, 246, 239, 0) 48%); }
+.hero-grid { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; padding-top: 84px; grid-template-columns: minmax(0, 34rem) 1fr; }
+.hero-title { font-size: clamp(2.6rem, 4.6vw, 4.6rem); }
+.hero-quote { max-width: 26rem; }
+.hero-meta { position: relative; z-index: 1; margin-top: clamp(2rem, 4vw, 3rem); }
+@media (max-width: 860px) {
+    .hero-bg img { object-position: 50% 30%; transform: none; }
+    /* no celular o texto fica embaixo, sobre um véu que sobe do pé da foto */
+    .hero-bg::after { background: linear-gradient(0deg, rgba(249, 246, 239, .97) 0%, rgba(249, 246, 239, .88) 36%, rgba(249, 246, 239, 0) 56%); }
+    .hero-grid { align-items: end; padding-top: 72px; padding-bottom: 2rem; }
+    .hero-title { margin: 1rem 0 1.4rem; font-size: clamp(1.9rem, 8.4vw, 3rem); }
+    .hero-quote { display: none; }
+    .hero-actions { flex-direction: row; align-items: center; }
+}
+
+/* título em duas linhas fixas: "Marcas que sentem," / "conectam e inspiram." */
+.hero-linha { display: block; white-space: nowrap; }
+
+/* depoimentos longos: letra menor (classe posta pelo JS conforme o tamanho do texto) */
+.quote .quote-text.is-longo, .g-quote blockquote.is-longo { font-size: clamp(1.35rem, 2.3vw, 2.1rem); line-height: 1.3; }
+.quote .quote-text.is-muito-longo, .g-quote blockquote.is-muito-longo { font-size: clamp(1.15rem, 1.75vw, 1.6rem); line-height: 1.45; }

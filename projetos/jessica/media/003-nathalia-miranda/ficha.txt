@@ -1,0 +1,10 @@
+CASE_DESTAQUE:FALSE
+NOME_CLIENTE: Nathalia Miranda
+NOME_EMPRESA: Nathalia Miranda - Fotografia
+SEGMENTO: Fotografia
+SERVIÇO:Identidade Visual
+ENTREGAS:Identidade visual
+TAG:{{SERVIÇO}} · {{SEGMENTO}}
+DESCRIÇÃO:A beleza de eternizar histórias com delicadeza e propósito.
+PARAGRAFO:Nathalia Miranda é uma fotógrafa que transforma momentos em memórias por meio de um olhar sensível, artístico e cheio de significado. Para acompanhar sua nova fase, desenvolvemos uma identidade visual autoral e atemporal, inspirada em sua conexão com o mar e na delicadeza das pérolas. Cada elemento foi cuidadosamente pensado para traduzir sua essência, fortalecer seu posicionamento e expressar a exclusividade de uma marca que encontra beleza nas histórias e nos detalhes.
+DEPOIMENTO:“Je, primeiro eu quero te agradecer por todo o carinho com que abraçou a construção da nova identidade da minha marca. Esse carinho foi sentido por mim desde seu primeiro atendimento, o processo de criação e sua apresentação linda e sensível que me fez chorar, rs. Em segundo, quero te parabenizar pela profissional e artista incrível que você é, que entregou tudo com extrema qualidade e excelência. Muita gratidão e alegria por ter te escolhido para fazer parte deste momento tão importante na minha carreira.”

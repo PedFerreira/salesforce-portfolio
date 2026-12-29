@@ -47,6 +47,8 @@
         grid(p.galeria);
         if (p.depoimento) {
             $('g-quote-texto').textContent = p.depoimento.texto;
+            var n = p.depoimento.texto.length;          // longo: letra menor (como na home)
+            if (n > 180) $('g-quote-texto').classList.add(n > 360 ? 'is-muito-longo' : 'is-longo');
             $('g-quote-nome').textContent = p.depoimento.nome;
             $('g-quote-papel').textContent = p.depoimento.papel;
             $('g-quote').hidden = false;
