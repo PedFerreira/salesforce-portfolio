@@ -8,13 +8,9 @@ node_modules/
 .env*
 !.env.example
 
-# Site da Jéssica: cases gerados por "npm run jessica" a partir de projetos/jessica/media/
-projetos/jessica/cases/
-
 # Site montado para publicação ("npm run montar")
 _site/
 
-# Teste do Google Drive: downloads e chaves de conta de serviço (guardar FORA do repo)
-_drive-teste/
+# Chaves de conta de serviço (guardar FORA do repo)
 *service-account*.json
 *-sa-key*.json

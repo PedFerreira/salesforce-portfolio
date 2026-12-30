@@ -7,7 +7,6 @@ A montagem do site está em `scripts/montar-site.sh`.
 |---|---|---|---|
 | `poker/` | `/poker/` | Planning Poker (Next.js + Supabase) | `npm run build` dentro da pasta; publica `out/` |
 | `barber/` | `/barber/` | Site da barbearia Casa Navalha (HTML/CSS/JS) | – |
-| `jessica/` | `/jessica/` | Site do Estúdio Jéssica Lima (HTML/CSS/JS) | `npm run jessica`, na raiz |
 
 ## Padrão para os próximos projetos
 
@@ -21,6 +20,6 @@ projetos/<nome>/
   docs/               (opcional) planos e documentação. Nunca é publicada.
 ```
 
-- **`img/` ou `media/`:** `img/` guarda o que o site usa direto (logo, foto da home). `media/` guarda o que precisa ser processado ou que muda com frequência (os cases da Jéssica, por exemplo).
+- **`img/` ou `media/`:** `img/` guarda o que o site usa direto (logo, foto da home). `media/` guarda o que precisa ser processado ou que muda com frequência.
 - **Projetos com framework (como o Next.js do Poker):** seguem a estrutura do próprio framework. A pasta de arquivos fixos deles é `public/`.
 - **Cuidado com mídia:** toda mídia fica no repositório. Nada é lido de serviços externos para montar os sites.

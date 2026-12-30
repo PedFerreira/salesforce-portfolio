@@ -3,12 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "jessica": "node projetos/jessica/scripts/gerar-cases.mjs",
-    "montar": "bash scripts/montar-site.sh",
-    "drive:teste": "node projetos/jessica/scripts/drive-teste.mjs",
-    "jessica:importar": "node projetos/jessica/scripts/importar-case.mjs"
-  },
-  "devDependencies": {
-    "sharp": "^0.35.6"
+    "montar": "bash scripts/montar-site.sh"
   }
 }
